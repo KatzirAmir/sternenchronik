@@ -1,0 +1,392 @@
+/* Living system view. The painted world stays put; motion is layered on top. */
+
+.orbit.living-on > img {
+  z-index: 2;
+}
+.orbit.living-on > img:not(.station) {
+  -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 97%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side at 50% 50%, #000 97%, transparent 100%);
+}
+.orbit.living-on::before,
+.orbit.living-on::after {
+  z-index: 4;
+}
+
+.living {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --ship: #b4c1da;
+  --flat: 0.9;
+  --rise: 1.111;
+}
+
+.lv-skin {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  isolation: auto;
+}
+.living-fortress .lv-skin {
+  display: none;
+}
+.living-fortress .lv-moon {
+  --inset: 4%;
+  --size: 6%;
+}
+.living-fortress .lv-sat {
+  --inset: 8%;
+  --size: 13%;
+}
+.living-fortress .lv-dock {
+  --inset: 0%;
+  --size: 15%;
+}
+
+.lv-film {
+  position: absolute;
+  overflow: clip;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 76%, rgba(0, 0, 0, 0.45) 90%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side at 50% 50%, #000 76%, rgba(0, 0, 0, 0.45) 90%, transparent 100%);
+}
+.lv-scroll {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  animation: lv-drift var(--dur, 96s) linear infinite;
+  animation-delay: var(--phase, 0s);
+}
+@keyframes lv-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.lv-surface {
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+}
+.lv-surface .lv-scroll {
+  background-image: url("living/surface.webp");
+}
+.lv-clouds {
+  opacity: 0.27;
+}
+.lv-clouds .lv-scroll {
+  background-image: url("living/clouds.webp");
+}
+.lv-cirrus {
+  opacity: 0.24;
+}
+.lv-cirrus .lv-scroll {
+  top: 6%;
+  height: 78%;
+  background-image: url("living/cirrus.webp");
+  animation-direction: reverse;
+}
+.lv-cities {
+  mix-blend-mode: screen;
+  opacity: 0.72;
+  animation: lv-glow 6.5s ease-in-out infinite;
+  -webkit-mask-image:
+    linear-gradient(112deg, transparent 36%, rgba(0, 0, 0, 0.25) 50%, #000 64%),
+    radial-gradient(circle closest-side at 50% 50%, #000 76%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(112deg, transparent 36%, rgba(0, 0, 0, 0.25) 50%, #000 64%),
+    radial-gradient(circle closest-side at 50% 50%, #000 76%, transparent 100%);
+  mask-composite: intersect;
+}
+.lv-cities .lv-scroll {
+  background-image: url("living/cities.svg");
+}
+.living-dense .lv-cities {
+  opacity: 0.9;
+}
+@keyframes lv-glow {
+  0%,
+  100% {
+    opacity: 0.58;
+  }
+  50% {
+    opacity: 0.86;
+  }
+}
+.living-dense .lv-cities {
+  animation-name: lv-glow-dense;
+}
+@keyframes lv-glow-dense {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.lv-arm {
+  position: absolute;
+  inset: var(--inset, -8%);
+  transform-origin: 50% 50%;
+  animation-name: lv-spin, lv-depth;
+  animation-duration: var(--dur, 42s), var(--dur, 42s);
+  animation-timing-function: linear, linear;
+  animation-iteration-count: infinite, infinite;
+  animation-delay: var(--phase, 0s), var(--phase, 0s);
+  z-index: 1;
+}
+@keyframes lv-spin {
+  from {
+    transform: rotate(0deg) scaleY(var(--flat));
+  }
+  to {
+    transform: rotate(360deg) scaleY(var(--flat));
+  }
+}
+@keyframes lv-depth {
+  0%,
+  24% {
+    z-index: 1;
+  }
+  25%,
+  74% {
+    z-index: 5;
+  }
+  75%,
+  100% {
+    z-index: 1;
+  }
+}
+.lv-body {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--size, 8%);
+  aspect-ratio: 1;
+  animation: lv-unspin var(--dur, 42s) linear infinite;
+  animation-delay: var(--phase, 0s);
+}
+@keyframes lv-unspin {
+  from {
+    transform: translate(-50%, -50%) scaleY(var(--rise)) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) scaleY(var(--rise)) rotate(-360deg);
+  }
+}
+
+.lv-moon {
+  --inset: -8%;
+  --size: 7.2%;
+  --flat: 0.9;
+  --rise: 1.111;
+}
+.lv-sat {
+  --inset: -1%;
+  --size: 15%;
+  --flat: 0.96;
+  --rise: 1.042;
+}
+.lv-sat .lv-body {
+  aspect-ratio: 3.2 / 1;
+  width: var(--size);
+}
+.lv-dock {
+  --inset: -11%;
+  --size: 18%;
+  --flat: 0.88;
+  --rise: 1.136;
+}
+.lv-dock .lv-body {
+  aspect-ratio: 2.4 / 1;
+  width: var(--size);
+}
+
+.lv-moon-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #f8f5ef 0%, #ddd6c8 26%, #8e887c 64%, #3c3832 100%);
+  box-shadow:
+    inset -3px -2px 5px #120e0a73,
+    0 0 12px #ffffff1f;
+}
+.lv-moon-face::before,
+.lv-moon-face::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #5e595244;
+}
+.lv-moon-face::before {
+  width: 26%;
+  height: 26%;
+  left: 24%;
+  top: 40%;
+}
+.lv-moon-face::after {
+  width: 16%;
+  height: 16%;
+  right: 24%;
+  top: 26%;
+  background: #4a463f33;
+}
+
+.lv-glyph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--ship);
+}
+.lv-sat .lv-glyph,
+.lv-dock .lv-glyph {
+  filter: drop-shadow(0 0 3px #8fb4ff33);
+}
+.lv-lamp {
+  animation: lv-lamp 3.4s ease-in-out infinite;
+}
+@keyframes lv-lamp {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.lv-ship {
+  position: absolute;
+  width: var(--w, 15%);
+  z-index: var(--layer, 6);
+  color: var(--ship);
+  animation: lv-pass var(--dur, 34s) linear infinite;
+  animation-delay: var(--phase, 0s);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ship) 55%, transparent));
+}
+.lv-ship svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.lv-ship-b .lv-hull {
+  transform: scaleX(-1);
+  transform-origin: 50% 50%;
+}
+.lv-exhaust {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lv-burn 1.6s ease-in-out infinite;
+}
+@keyframes lv-burn {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+@keyframes lv-pass {
+  0% {
+    left: -20%;
+    top: var(--y0, 18%);
+    opacity: 0;
+  }
+  7% {
+    opacity: 0.92;
+  }
+  93% {
+    opacity: 0.92;
+  }
+  100% {
+    left: 108%;
+    top: var(--y1, 26%);
+    opacity: 0;
+  }
+}
+@keyframes lv-pass-back {
+  0% {
+    left: 112%;
+    top: var(--y0, 64%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.8;
+  }
+  92% {
+    opacity: 0.8;
+  }
+  100% {
+    left: -24%;
+    top: var(--y1, 70%);
+    opacity: 0;
+  }
+}
+.lv-ship-b {
+  animation-name: lv-pass-back;
+  --layer: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .living *,
+  .living *::before,
+  .living *::after {
+    animation: none !important;
+  }
+  .lv-scroll {
+    transform: none;
+  }
+  .lv-moon {
+    transform: rotate(32deg) scaleY(var(--flat));
+    z-index: 5;
+  }
+  .lv-moon .lv-body {
+    transform: translate(-50%, -50%) scaleY(var(--rise)) rotate(-32deg);
+  }
+  .lv-sat {
+    transform: rotate(200deg) scaleY(var(--flat));
+    z-index: 1;
+  }
+  .lv-sat .lv-body {
+    transform: translate(-50%, -50%) scaleY(var(--rise)) rotate(-200deg);
+  }
+  .lv-dock {
+    transform: rotate(128deg) scaleY(var(--flat));
+    z-index: 5;
+  }
+  .lv-dock .lv-body {
+    transform: translate(-50%, -50%) scaleY(var(--rise)) rotate(-128deg);
+  }
+  .lv-ship-a {
+    left: 4%;
+    top: 14%;
+    opacity: 0.9;
+  }
+  .lv-ship-b {
+    left: 58%;
+    top: 72%;
+    opacity: 0.72;
+  }
+  .lv-ship-c {
+    left: 70%;
+    top: 8%;
+    opacity: 0.7;
+  }
+  .lv-cities,
+  .living-dense .lv-cities {
+    opacity: 0.75;
+  }
+}

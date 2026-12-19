@@ -1,0 +1,250 @@
+.briefing [data-action^="battle:"] {
+  color: var(--gold);
+  margin-top: 6px;
+}
+dialog:has(.replay) {
+  width: min(1080px, 96vw);
+  max-height: 94dvh;
+}
+section:has(.replay) {
+  padding: 0;
+}
+.replay {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(335px, 1fr);
+  background: #0a111d;
+}
+.plot {
+  min-width: 0;
+  background: linear-gradient(120deg, #0b1728, #080f1a);
+}
+.plot-label,
+.transport,
+.command > div,
+.command dl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.plot-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #bdcbdc;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.plot-label span:first-child {
+  color: var(--gold);
+}
+.tactical {
+  width: 100%;
+  display: block;
+  background:
+    linear-gradient(#071527ac, #060f1ac9),
+    url(sky.webp) center/cover;
+}
+.blue {
+  color: #92c7ff;
+}
+.green {
+  color: #73e6bd;
+}
+.unit g {
+  filter: drop-shadow(0 0 0.48px currentColor);
+}
+.unit > path {
+  opacity: 0.65;
+}
+.transport {
+  padding: 6px 12px;
+  background: #111c2d;
+  border-block: 1px solid var(--line);
+}
+.transport input {
+  cursor: pointer;
+  flex: 1;
+  min-width: 48px;
+  accent-color: var(--gold);
+  padding: 0;
+  margin: 0 12px;
+}
+.transport .run {
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+}
+.transport .rate {
+  min-width: 48px;
+  font-variant-numeric: tabular-nums;
+}
+.dispatch,
+.report {
+  padding: 20px 24px;
+}
+.dispatch .kicker,
+.report .kicker {
+  margin: 0 0 8px;
+  color: var(--gold);
+}
+.dispatch h3 {
+  margin: 0;
+  line-height: 1.3;
+}
+.dispatch p {
+  margin-bottom: 0;
+  line-height: 1.6;
+  color: #c9d5e5;
+}
+.report {
+  border-left: 1px solid var(--line);
+}
+.command {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+.command > div {
+  justify-content: flex-start;
+  gap: 12px;
+}
+.command strong {
+  display: block;
+  font: 500 19px Cinzel;
+  color: #f6f4ee;
+  line-height: 1.3;
+}
+.command small {
+  color: inherit;
+  font-size: 12px;
+}
+.officer {
+  width: 46px;
+  flex: none;
+  border: 1px solid #ffffff1c;
+  background: linear-gradient(140deg, #25374c, #0a1524);
+}
+.command dl {
+  margin: 12px 0 0;
+  gap: 12px;
+  justify-content: flex-start;
+}
+.command dl:empty {
+  display: none;
+}
+.command dl > div {
+  flex: 1;
+}
+.command dt {
+  font-size: 11px;
+  color: var(--dim);
+}
+.command dd {
+  font: 500 16px Inter;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0 0;
+}
+.report p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 14px 0;
+  color: #b4c1d2;
+}
+.report a {
+  color: var(--gold);
+  white-space: nowrap;
+}
+.report .row {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.report .row button {
+  padding: 8px 0;
+  font-size: 13px;
+}
+@media (max-width: 1050px) {
+  #utilities {
+    gap: 0;
+  }
+  #utilities button + button {
+    padding-left: 9px;
+  }
+  nav {
+    gap: 0.4vw;
+  }
+}
+@media (max-width: 835px) {
+  .replay {
+    display: block;
+  }
+  .report {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .tactical {
+    max-height: 46vh;
+  }
+  .dispatch,
+  .report {
+    padding: 16px;
+  }
+  .plot-label {
+    padding: 12px 14px;
+    font-size: 9px;
+  }
+  .transport {
+    padding: 6px;
+  }
+  .transport button {
+    padding: 8px;
+  }
+  .transport input {
+    margin: 0 6px;
+  }
+}
+@media (max-width: 420px) {
+  header {
+    padding: 0 8px;
+  }
+  .flight-bar button {
+    gap: 4px;
+  }
+  #utilities button,
+  #utilities button + button {
+    padding: 5px;
+  }
+  .flight-bar span {
+    font-size: 12px;
+  }
+  #dialogHead h2 {
+    font-size: 17px;
+  }
+  .dispatch h3 {
+    font-size: 18px;
+  }
+  .dispatch p {
+    font-size: 14px;
+  }
+  .plot-label {
+    letter-spacing: 0.08em;
+  }
+  .report .row button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 359px) {
+  .flight-bar [data-action="leave"] svg,
+  .flight-bar [data-action="guide"] svg {
+    display: none;
+  }
+  .brand {
+    font-size: 13px;
+  }
+  #utilities button,
+  #utilities button + button {
+    padding: 4px;
+  }
+  .transport button {
+    padding: 6px;
+  }
+}

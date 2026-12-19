@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Die Sternenchronik · Galactic Atlas</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="living.css" />
+    <link rel="stylesheet" href="battle.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          viewBox="-30 -30 60 60"
+          width="46"
+          fill="none"
+          stroke="currentColor"
+        >
+          <circle r="21" />
+          <circle r="17" stroke-dasharray="1 3" />
+          <path id="rose" d="M0 -29L4 -4 0 0 -4 -4Z M0 -29V0L4 -4Z" />
+          <use href="#rose" transform="rotate(90)" />
+          <use href="#rose" transform="rotate(180)" />
+          <use href="#rose" transform="rotate(270)" />
+          <path d="M-14 -14L0 -5 14 -14 5 0 14 14 0 5 -14 14 -5 0Z" />
+          <circle r="3" fill="currentColor" /></svg
+        ><span>Die Sternenchronik</span>
+      </div>
+      <nav></nav>
+      <div id="utilities"></div>
+    </header>
+    <main>
+      <div id="viewport">
+        <div id="world">
+          <div id="sky"></div>
+          <svg
+            id="chart"
+            viewBox="-200 -200 2000 1200"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="8" />
+              </filter>
+              <linearGradient id="wake">
+                <stop stop-color="white" stop-opacity="0" />
+                <stop offset="1" stop-color="white" stop-opacity=".85" />
+              </linearGradient>
+              <pattern
+                id="grid"
+                width="100"
+                height="100"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M100 0H0V100"
+                  stroke="#bcdcff"
+                  stroke-opacity=".09"
+                  fill="none"
+                />
+              </pattern>
+            </defs>
+            <g id="zones"></g>
+            <path fill="url(#grid)" d="M-200 -200H1800V1000H-200Z" />
+            <g id="routes"></g>
+            <g id="fleets" aria-hidden="true"></g>
+          </svg>
+          <div id="names"></div>
+          <div id="nodes"></div>
+        </div>
+      </div>
+      <div id="layers"></div>
+      <div id="zoom"></div>
+      <div id="legend"></div>
+      <aside hidden></aside>
+      <div id="popup" hidden></div>
+    </main>
+    <footer>
+      <div id="transport"></div>
+      <div id="date"></div>
+      <div id="ruler">
+        <div id="ticks"></div>
+        <input
+          aria-label="Universal Calendar year"
+          type="range"
+          min="1"
+          max="801"
+          value="796"
+        />
+      </div>
+      <button id="speed">1×</button>
+    </footer>
+    <dialog>
+      <div id="dialogHead"></div>
+      <section></section>
+    </dialog>
+    <dialog id="system" aria-labelledby="system-title"></dialog>
+    <script src="icons.js"></script>
+    <script src="borders.js"></script>
+    <script src="history.js"></script>
+    <script src="forces.js"></script>
+    <script src="living.js"></script>
+    <script src="app.js"></script>
+    <script src="system.js"></script>
+    <script src="battle.js"></script>
+    <script src="library.js"></script>
+  </body>
+</html>
